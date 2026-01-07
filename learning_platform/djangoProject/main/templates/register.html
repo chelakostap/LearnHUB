@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація | LearnHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ===== БАЗА (фон, шрифти) ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                         "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #f7e7ff 0%, #f1e6ff 35%, #f7f3ff 70%, #f5ecff 100%);
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            width: 100%;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #462b77, #6d4fa7);
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .header-left {
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+        }
+        .header-center {
+            opacity: .9;
+            font-size: 18px;
+            color: white;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .auth-buttons a {
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #fff;
+            transition: .25s;
+        }
+        .login-btn { background: rgba(0,0,0,0.3); }
+        .login-btn:hover { background: rgba(0,0,0,0.5); }
+        .register-btn { background: rgba(116,86,255,0.85); }
+        .register-btn:hover { background: rgba(116,86,255,1); }
+        .home-btn {
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.15);
+            color: #fff;
+            font-weight: 600;
+            transition: .25s;
+        }
+        .home-btn:hover {
+            background: rgba(0,0,0,0.35);
+        }
+        /* ===== ОБГОРТКА ДЛЯ ФОРМИ ===== */
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 60px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            padding: 32px 32px 28px;
+            max-width: 460px;
+            width: 100%;
+            box-shadow:
+                0 18px 45px rgba(71, 46, 140, 0.22),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .auth-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* ===== ПЕРЕМИКАЧ РОЛІ ===== */
+        .role-toggle {
+            display: flex;
+            gap: 8px;
+            background: #f3efff;
+            padding: 4px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            flex: 1;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #5e577a;
+            transition: 0.2s;
+        }
+
+        .role-option.active {
+            background: #3b2c8b;
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(59, 44, 139, 0.5);
+        }
+
+        /* ===== ФОРМА ===== */
+        .auth-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #444;
+        }
+
+        .auth-field {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #ddd5ff;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 14px;
+            background: #faf7ff;
+            transition: 0.2s;
+        }
+
+        .auth-field:focus {
+            border-color: #7c5cff;
+            box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.2);
+            background: #fff;
+        }
+
+        .auth-help {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 14px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 11px 0;
+            margin-top: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7a5cff, #c95bff);
+            box-shadow: 0 12px 28px rgba(122, 92, 255, 0.45);
+            transition: 0.2s transform, 0.2s box-shadow;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 32px rgba(122, 92, 255, 0.55);
+        }
+
+        .auth-submit:active {
+            transform: translateY(0);
+            box-shadow: 0 10px 22px rgba(122, 92, 255, 0.4);
+        }
+
+        .auth-small {
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+            color: #666;
+        }
+
+        .auth-small a {
+            color: #7a5cff;
+            font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+       footer {
+            background: #1a1a1a;
+            color: #cfcfcf;
+            padding: 55px 0;
+            margin-top: 80px;
+        }
+        footer h5 { color: white; font-weight: 700; margin-bottom: 20px; }
+        footer a { color: #bfbfbf; text-decoration: none; }
+        footer a:hover { color: white; }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <a href="/" style="text-decoration:none; color:inherit;">
+            LearnHub
+        </a>
+    </div>
+
+    <div class="header-center">Платформа для розвитку</div>
+
+    <div class="auth-buttons">
+        <a href="/" class="home-btn">Головна</a>
+        <a href="/login/" class="register-btn">Вхід</a>
+    </div>
+</header>
+
+<main class="auth-wrapper">
+    <div class="auth-card">
+        <h1 class="auth-title">Реєстрація</h1>
+        <p class="auth-subtitle">Створи акаунт і відстежуй свій прогрес на платформі.</p>
+
+        <!-- Перемикач ролі -->
+        <div class="role-toggle">
+            <button type="button" class="role-option active" id="role-student">Студент</button>
+            <button type="button" class="role-option" id="role-teacher">Викладач</button>
+        </div>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="role" id="role-input" value="student">
+
+            <label for="id_full_name">Ім'я та прізвище</label>
+            <input id="id_full_name" name="full_name" type="text" class="auth-field" placeholder="Напр. Остап Челак">
+
+            <label for="id_username">Нікнейм</label>
+            <input id="id_username" name="username" type="text" class="auth-field" placeholder="ostap_dev">
+
+            <label for="id_email">Email</label>
+            <input id="id_email" name="email" type="email" class="auth-field" placeholder="you@example.com">
+
+            <label for="id_password">Пароль</label>
+            <input id="id_password" name="password" type="password" class="auth-field" placeholder="••••••••">
+
+            <p class="auth-help">
+                Пароль має містити щонайменше 8 символів. Надалі ти зможеш змінити
+                роль або дані в особистому кабінеті.
+            </p>
+
+            <button type="submit" class="auth-submit">Зареєструватися</button>
+
+            <p class="auth-small">
+                Вже є акаунт? <a href="/login/">Увійти</a>
+            </p>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <h5>Про платформу</h5>
+                <p>
+                    LearnHub — цифрова екосистема для навчання, курсів і взаємодії студентів та викладачів.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Корисні розділи</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#">Головна</a></li>
+                    <li><a href="#">Курси</a></li>
+                    <li><a href="#">Підтримка</a></li>
+                    <li><a href="#">Контакти</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Контакти</h5>
+                <p>Email: support@learnhub.com</p>
+                <p>Телефон: +380 63 999 99 99</p>
+                <p>Telegram: @learnhub_support</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 LearnHub — усі права захищено
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    // Невеличкий JS, щоб підсвічувати ролі та міняти hidden input
+    const studentBtn = document.getElementById('role-student');
+    const teacherBtn = document.getElementById('role-teacher');
+    const roleInput  = document.getElementById('role-input');
+
+    if (studentBtn && teacherBtn && roleInput) {
+        studentBtn.addEventListener('click', () => {
+            studentBtn.classList.add('active');
+            teacherBtn.classList.remove('active');
+            roleInput.value = 'student';
+        });
+
+        teacherBtn.addEventListener('click', () => {
+            teacherBtn.classList.add('active');
+            studentBtn.classList.remove('active');
+            roleInput.value = 'teacher';
+        });
+    }
+</script>
+
+</body>
+</html>

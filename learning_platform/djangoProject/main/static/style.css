@@ -1,0 +1,107 @@
+body {
+    background: linear-gradient(145deg, #f2e6ff, #e6d4ff);
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #462b77, #6d4fa7);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.header-logo {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.header-slogan {
+    font-size: 18px;
+    opacity: .9;
+}
+
+.header-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.header-login img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.header-login:hover {
+    opacity: .7;
+}
+
+/* MAIN */
+.info-box {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+.info-box h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #38245f;
+}
+
+.info-box p {
+    font-size: 18px;
+    color: #5b4e7a;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.hero-img {
+    border-radius: 22px;
+    width: 95%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* FOOTER */
+footer {
+    background: #1a1a1a;
+    color: #cfcfcf;
+    padding: 55px 0;
+    margin-top: 80px;
+}
+
+footer h5 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: #bfbfbf;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
